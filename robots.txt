@@ -1,0 +1,5 @@
+User-agent: *
+Disallow:
+
+# Update this to your domain after deployment
+Sitemap: https://your-domain.example/sitemap.xml

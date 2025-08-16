@@ -1,4 +1,4 @@
-# Force HTTPS
+## Force HTTPS
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
@@ -13,7 +13,13 @@ Options -Indexes
   Require all denied
 </Files>
 
-# Compression (fallbacks if modules unavailable)
+## Route dynamic sitemap
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+## Compression (fallbacks if modules unavailable)
 <IfModule mod_brotli.c>
 AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css application/javascript application/json image/svg+xml
 </IfModule>
@@ -21,7 +27,7 @@ AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css application/
 AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
 </IfModule>
 
-# Security + cache headers
+## Security + cache headers
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
