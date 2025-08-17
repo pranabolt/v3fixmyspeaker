@@ -1,5 +1,8 @@
 User-agent: *
-Disallow:
+Allow: /
 
-# Update this to your domain after deployment
-Sitemap: https://your-domain.example/sitemap.xml
+# Point crawlers to the XML sitemap. If deploying to a custom domain,
+# this relative path will resolve correctly; you may replace it with
+# the absolute URL after deploy (e.g., https://yourdomain.com/sitemap.php).
+Sitemap: /sitemap.php
+

@@ -1,7 +1,7 @@
 <?php
 // index.php — PHP wrapper for the provided HTML/JS app.
 // You can add server-side logic later (auth, plans, rate limiting, etc.)
-$app_title = "Fix My Speaker App — MVP";
+$app_title = "Fix My Speaker App";
 $meta_description = "Play speaker-cleaning tones, sweeps, and noise to help eject water and dust. Uses sound + optional vibration.";
 // Load environment and optional DB connection
 @require_once __DIR__ . '/config.php';
@@ -15,6 +15,11 @@ if (isset($DB_CONNECTED) && $DB_CONNECTED) {
   $db_text = 'DB: —';
   $db_title = isset($DB_LAST_ERROR) && $DB_LAST_ERROR ? ('DB error: ' . $DB_LAST_ERROR) : 'DB not connected';
 }
+// Build a canonical URL for SEO/sharing if possible
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'] ?? '';
+$uri = $_SERVER['REQUEST_URI'] ?? '/';
+$canonical = $host ? ($scheme . '://' . $host . $uri) : '';
 ?>
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -23,7 +28,19 @@ if (isset($DB_CONNECTED) && $DB_CONNECTED) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title><?= htmlspecialchars($app_title, ENT_QUOTES, 'UTF-8') ?></title>
   <meta name="description" content="<?= htmlspecialchars($meta_description, ENT_QUOTES, 'UTF-8') ?>">
+  <?php if (!empty($canonical)): ?>
+  <link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8') ?>" />
+  <?php endif; ?>
+  <!-- Social sharing -->
+  <meta property="og:title" content="<?= htmlspecialchars($app_title, ENT_QUOTES, 'UTF-8') ?>" />
+  <meta property="og:description" content="<?= htmlspecialchars($meta_description, ENT_QUOTES, 'UTF-8') ?>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/favicon.svg" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" id="themeColor" content="#f6f7fb" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
   <style>
     :root{
       /* dark (default) */
@@ -287,7 +304,7 @@ if (isset($DB_CONNECTED) && $DB_CONNECTED) {
     
 
     <div id="cookie" class="card" style="position:fixed;left:16px;right:16px;bottom:16px;display:none;z-index:40">
-      <div class="spread"><span class="hint">We use a tiny local cookie to remember your theme and account. No tracking.</span><button class="ghost" id="acceptCookie">Got it</button></div>
+      <div class="spread"><span class="hint">We store a small local setting to remember this choice. No tracking.</span><button class="ghost" id="acceptCookie">Got it</button></div>
     </div>
   </div>
 

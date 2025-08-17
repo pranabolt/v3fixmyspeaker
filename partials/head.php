@@ -2,6 +2,11 @@
 // Shared <head> and styles for all pages
 $app_title = $app_title ?? 'Fix My Speaker App';
 $meta_description = $meta_description ?? 'Blast water and dust out using targeted tones and noise.';
+// Build canonical URL if server context available
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'] ?? '';
+$uri = $_SERVER['REQUEST_URI'] ?? '/';
+$canonical = $host ? ($scheme . '://' . $host . $uri) : '';
 ?>
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -10,7 +15,19 @@ $meta_description = $meta_description ?? 'Blast water and dust out using targete
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title><?= htmlspecialchars($app_title, ENT_QUOTES, 'UTF-8') ?></title>
   <meta name="description" content="<?= htmlspecialchars($meta_description, ENT_QUOTES, 'UTF-8') ?>">
+  <?php if (!empty($canonical)): ?>
+  <link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8') ?>" />
+  <?php endif; ?>
+  <!-- Social sharing -->
+  <meta property="og:title" content="<?= htmlspecialchars($app_title, ENT_QUOTES, 'UTF-8') ?>" />
+  <meta property="og:description" content="<?= htmlspecialchars($meta_description, ENT_QUOTES, 'UTF-8') ?>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/favicon.svg" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" id="themeColor" content="#f6f7fb" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
   <style>
     :root{
       --bg:#0b0f14; --bg2:#112033; --card:#121824; --muted:#8093ad; --text:#e6edf6; --accent:#0891b2; --accent-2:#10b981; --danger:#ef4444;
